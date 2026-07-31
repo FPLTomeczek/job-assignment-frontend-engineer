@@ -1,11 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { listArticles, ListArticlesParams } from "../api";
-
-export const articleKeys = {
-  all: ["articles"] as const,
-  list: (params: ListArticlesParams) => [...articleKeys.all, "list", params] as const,
-};
+import { articleKeys } from "../queryKeys";
 
 export function useArticles(params: ListArticlesParams = {}) {
   return useQuery({

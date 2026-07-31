@@ -1,5 +1,5 @@
 import { request } from "api/client";
-import { GetArticlesParams, MultipleArticlesResponse } from "api/types";
+import { GetArticlesParams, MultipleArticlesResponse, SingleArticleResponse } from "api/types";
 
 export interface ListArticlesParams extends GetArticlesParams {
   token?: string | null;
@@ -15,4 +15,9 @@ function toQueryString(query: GetArticlesParams) {
 
 export async function listArticles({ token, ...query }: ListArticlesParams = {}) {
   return request<MultipleArticlesResponse>(`/articles${toQueryString(query)}`, { token });
+}
+
+export async function getArticle(slug: string, token?: string | null) {
+  const response = await request<SingleArticleResponse>(`/articles/${encodeURIComponent(slug)}`, { token });
+  return response.article;
 }
