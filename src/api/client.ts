@@ -1,5 +1,17 @@
 export const apiUrl = process.env.REACT_APP_API_URL || "http://localhost:3000/api";
 
+export class ApiError extends Error {
+  readonly status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+
+    Object.setPrototypeOf(this, ApiError.prototype);
+  }
+}
+
 interface RequestOptions {
   method?: "GET" | "POST" | "PUT" | "DELETE";
   body?: unknown;
@@ -24,7 +36,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   });
 
   if (!response.ok) {
-    throw new Error(response.statusText || `Request failed with status ${response.status}`);
+    throw new ApiError(response.status, response.statusText || `Request failed with status ${response.status}`);
   }
 
   return response.json();

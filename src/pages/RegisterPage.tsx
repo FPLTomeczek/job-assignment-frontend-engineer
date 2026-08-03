@@ -1,4 +1,4 @@
-export default function LoginRegister() {
+export default function RegisterPage() {
   return (
     <>
       <nav className="navbar navbar-light">
