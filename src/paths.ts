@@ -19,6 +19,7 @@ export const paths = {
   register: () => routes.register,
   logout: () => routes.logout,
   settings: () => routes.settings,
+  editor: () => routes.editor,
   profile: (username: string) => generatePath(routes.profile, { username }),
   article: (slug: string) => generatePath(routes.article, { slug }),
 };
