@@ -21,3 +21,19 @@ export async function getArticle(slug: string, token?: string | null) {
   const response = await request<SingleArticleResponse>(`/articles/${encodeURIComponent(slug)}`, { token });
   return response.article;
 }
+
+export async function favoriteArticle(slug: string, token: string) {
+  const response = await request<SingleArticleResponse>(`/articles/${encodeURIComponent(slug)}/favorite`, {
+    method: "POST",
+    token,
+  });
+  return response.article;
+}
+
+export async function unfavoriteArticle(slug: string, token: string) {
+  const response = await request<SingleArticleResponse>(`/articles/${encodeURIComponent(slug)}/favorite`, {
+    method: "DELETE",
+    token,
+  });
+  return response.article;
+}

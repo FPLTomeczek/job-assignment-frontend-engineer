@@ -21,11 +21,6 @@ export default function Header() {
               Home
             </NavLink>
           </li>
-          {/* Driven by the fetched user rather than by the token alone: on a
-              reload the token is known before /user has answered, and showing a
-              signed-in header that a rejected token then takes away would
-              flicker. */} 
-              {/* nie rozumiem ciągle jeszcze działania między tokenem a enpdointem /user */}
           {user === null ? <SignedOutLinks /> : <SignedInLinks user={user} />}
         </ul>
       </div>

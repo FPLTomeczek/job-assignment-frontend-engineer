@@ -5,6 +5,7 @@ import Avatar from "components/Avatar";
 import { paths } from "paths";
 
 import ArticleDate from "./ArticleDate";
+import FavoriteButton from "./FavoriteButton";
 
 interface ArticlePreviewProps {
   article: Article;
@@ -26,9 +27,7 @@ export default function ArticlePreview({ article }: ArticlePreviewProps) {
           </Link>
           <ArticleDate value={article.createdAt} />
         </div>
-        <button className="btn btn-outline-primary btn-sm pull-xs-right" type="button" disabled>
-          <i className="ion-heart" /> {article.favoritesCount}
-        </button>
+        <FavoriteButton article={article} variant="compact" />
       </div>
       <Link to={paths.article(article.slug)} className="preview-link">
         <h1>{article.title}</h1>
