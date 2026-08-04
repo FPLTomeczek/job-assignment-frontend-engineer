@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { QueryClient, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, ReactNode, useCallback, useContext, useMemo, useState } from "react";
 
 import { ApiError } from "api/client";
@@ -17,6 +17,12 @@ interface AuthContextValue {
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
+
+function invalidateEverythingButTheSession(queryClient: QueryClient) {
+  queryClient.invalidateQueries({
+    predicate: query => query.queryKey[0] !== authKeys.all[0],
+  });
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
@@ -41,6 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       writeToken(user.token);
       setToken(user.token);
       queryClient.setQueryData(authKeys.currentUser(), user);
+      invalidateEverythingButTheSession(queryClient);
     },
     [queryClient]
   );
@@ -49,6 +56,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     clearToken();
     setToken(null);
     queryClient.removeQueries({ queryKey: authKeys.all });
+    invalidateEverythingButTheSession(queryClient);
   }, [queryClient]);
 
   const value = useMemo<AuthContextValue>(

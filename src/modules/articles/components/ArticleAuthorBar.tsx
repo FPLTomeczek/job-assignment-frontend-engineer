@@ -2,9 +2,11 @@ import { Link } from "react-router-dom";
 
 import { Article } from "api/types";
 import Avatar from "components/Avatar";
+import FollowButton from "modules/profiles/components/FollowButton";
 import { paths } from "paths";
 
 import ArticleDate from "./ArticleDate";
+import FavoriteButton from "./FavoriteButton";
 
 interface ArticleAuthorBarProps {
   article: Article;
@@ -25,15 +27,9 @@ export default function ArticleAuthorBar({ article }: ArticleAuthorBarProps) {
         </Link>
         <ArticleDate value={article.createdAt} />
       </div>
-      <button className="btn btn-sm btn-outline-secondary" type="button" disabled>
-        <i className="ion-plus-round" />
-        &nbsp; Follow {author.username}
-      </button>
+      <FollowButton profile={author} />
       &nbsp;&nbsp;
-      <button className="btn btn-sm btn-outline-primary" type="button" disabled>
-        <i className="ion-heart" />
-        &nbsp; Favorite Post <span className="counter">({article.favoritesCount})</span>
-      </button>
+      <FavoriteButton article={article} variant="full" />
     </div>
   );
 }

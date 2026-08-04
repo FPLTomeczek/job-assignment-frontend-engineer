@@ -3,12 +3,14 @@ import { useParams } from "react-router-dom";
 import Avatar from "components/Avatar";
 import Layout from "components/Layout";
 import ArticleFeed from "modules/articles/components/ArticleFeed";
-import ProfileFollowButton from "modules/profiles/components/ProfileFollowButton";
+import { useAuth } from "modules/auth/AuthContext";
+import FollowButton from "modules/profiles/components/FollowButton";
 import { useProfile } from "modules/profiles/hooks/useProfile";
 
 export default function ProfilePage() {
   const { username } = useParams<{ username: string }>();
   const query = useProfile(username);
+  const { user } = useAuth();
 
   if (query.isLoading) {
     return (
@@ -44,7 +46,9 @@ export default function ProfilePage() {
                 <Avatar image={profile.image} username={profile.username} className="user-img" />
                 <h4>{profile.username}</h4>
                 {profile.bio && <p>{profile.bio}</p>}
-                <ProfileFollowButton profile={profile} />
+                {user?.username !== profile.username && (
+                  <FollowButton profile={profile} className="action-btn" />
+                )}
               </div>
             </div>
           </div>
