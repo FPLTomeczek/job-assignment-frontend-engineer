@@ -11,3 +11,9 @@
 !package.json
 !package-lock.json
 !tsconfig.json
+
+# Create React App runs ESLint as part of `react-scripts build`, so the config
+# has to reach the image. Without it ESLint falls back to a parser that copes
+# with type annotations but not with `as` or `readonly`, and the build fails on
+# those files alone - which looks nothing like a missing config.
+!.eslintrc.json
